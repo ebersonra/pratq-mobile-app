@@ -1,0 +1,34 @@
+---
+description: Shell — uso obrigatório do rtk (economia de tokens)
+alwaysApply: true
+---
+
+# Comandos de terminal (rtk)
+
+**Obrigatório:** todo comando executado no shell deve passar pelo **`rtk`**, para saída compacta e menor consumo de tokens.
+
+## Como usar
+
+Prefixe o comando completo com `rtk`:
+
+```bash
+rtk git status -sb
+rtk git diff --stat
+rtk git log -5 --oneline
+rtk ls -la src/
+rtk npm test
+rtk npm run type-check
+rtk find . -maxdepth 2 -type f
+```
+
+## Regras
+
+- **Não** rodar `git`, `npm`, `npx`, `find`, `ls`, `cat`, `head`, `tail`, etc. direto se existir equivalente via `rtk`.
+- Preferir flags que limitam saída (`--stat`, `-sb`, `head_limit`, `--oneline`) **além** do `rtk`.
+- Leitura de arquivos: preferir a ferramenta **Read** do Cursor em vez de `cat`/`rtk cat` quando for só inspecionar código.
+- Busca no código: preferir **Grep/Glob** do Cursor em vez de `rg`/`grep` no terminal, salvo quando o fluxo exigir script.
+
+## Exceções (raras)
+
+- Comandos interativos que o `rtk` não suporta: documentar na resposta e usar a forma mínima necessária.
+- Subcomandos do próprio `rtk` (ex.: `rtk help`).

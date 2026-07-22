@@ -1,0 +1,13 @@
+---
+description: Expo SDK 54 — docs e versões do projeto
+alwaysApply: true
+---
+
+# Expo (SDK 54)
+
+Este app usa **Expo SDK 54** (compatível com Expo Go 54.x). Antes de alterar dependências ou APIs nativas, consulte a documentação versionada:
+
+https://docs.expo.dev/versions/v54.0.0/
+
+- Alinhe pacotes `expo-*` e libs RN com `npx expo install --fix` após mudar a versão do `expo`.
+- Não assumir APIs ou versões da SDK 55+ sem verificar compatibilidade.

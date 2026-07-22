@@ -1,0 +1,22 @@
+---
+description: PratQ mobile — specs, data layer e UX
+alwaysApply: true
+---
+
+# PratQ mobile
+
+## Specs
+
+- Funcional: `docs/spec-app-revisao-idiomas.md`
+- Design/UX: `docs/spec-design-pratq.md`
+
+## Arquitetura
+
+- UI consome **interfaces** em `src/data/repositories/types.ts` via `useRepositories()`.
+- MVP: `EXPO_PUBLIC_DATA_SOURCE=mock` (SM-2/XP no mock). HTTP: autoridade no `pratq-api` — client não recalcula SRS/XP.
+- Tema: tokens light/dark em `src/theme/`; rosa como destaque (~10–15% da tela), feedback inline (sem modais de celebração).
+
+## Convenções
+
+- TypeScript strict; dif mínimo; seguir padrões existentes em `src/screens` e `src/components`.
+- Testes de domínio em `__tests__/domain.test.ts` para regras puras (`sm2`, gamificação).
